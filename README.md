@@ -45,6 +45,10 @@ model on real retention data, and a human panel).
 | `expression_sheet.png` | Every expression for Bit and the kid, front and 3/4 |
 | `attention.json` | Per-half-second attention scores, flags and shot notes |
 | `attention_map/index.html` | The attention map page: video beside the heat timeline (open it locally) |
+| `blend/episode01.blend` | The full Blender scene for the short: 12 shot cameras, rigs, keyframes, with face textures and the audio mix packed in |
+| `blend/characters.blend` | Bit and the kid with their rigs and expression poses, from the expression sheet |
+
+The `.blend` files link the title font (Arial Rounded, an Apple system font) instead of packing it; without it, captions use Blender's built-in font.
 
 The attention map is directional: measured signals plus a Claude rubric (`script/attention_rubric.json`), rebuilt with
 `/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13 tools/attention.py`.
