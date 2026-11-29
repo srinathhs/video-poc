@@ -1,0 +1,253 @@
+{
+  "about": "Layer-1 rubric (Claude's judgment of the script and rendered frames) plus persona reasons (layer 3, qualitative only). strength = how strongly a shot's device should hold a viewer (0-1); beats = moments that land, as event tag, position in that event (0-1) and peak strength.",
+  "loop": "The last line, 'Ask me another!', cuts straight into the kid's question, so a replay continues the conversation instead of restarting it.",
+  "shots": [
+    {
+      "id": "S01",
+      "device": "Question hook with visual promise",
+      "strength": 0.7,
+      "beats": [
+        {
+          "tag": "ask",
+          "at": 0.0,
+          "peak": 0.75
+        },
+        {
+          "tag": "ask",
+          "at": 0.6,
+          "peak": 0.8
+        }
+      ],
+      "keep": "The rude potato is on screen from the first frame, in the kid's thought bubble, while the kid asks the question.",
+      "risk": "The kid is still a small figure. The potato in the bubble is the hook, and it is only a third of the frame wide.",
+      "fix": "If the first 2 s still test low, open tighter on the bubble and pull back to the kid."
+    },
+    {
+      "id": "S02",
+      "device": "Character reaction",
+      "strength": 0.55,
+      "beats": [
+        {
+          "tag": "ding",
+          "at": 0.0,
+          "peak": 0.7
+        }
+      ],
+      "keep": "The ding, glow and hop answer the question with energy and introduce Bit.",
+      "risk": "A reaction with no new information. It works only because it is under 2 s.",
+      "fix": "Keep it short. Don't let it grow."
+    },
+    {
+      "id": "S03",
+      "device": "Build-up (word blocks)",
+      "strength": 0.6,
+      "beats": [
+        {
+          "tag": "block1",
+          "at": 0.0,
+          "peak": 0.65
+        },
+        {
+          "tag": "block2",
+          "at": 0.0,
+          "peak": 0.65
+        },
+        {
+          "tag": "block3",
+          "at": 0.0,
+          "peak": 0.7
+        },
+        {
+          "tag": "flash",
+          "at": 0.2,
+          "peak": 0.8
+        }
+      ],
+      "keep": "Each block lands on a single word, a fast rhythm kids can chant along with.",
+      "risk": "Still a build-up with no joke of its own, but now 2.5 s: three quick one-word blocks and a punch-in on the flash.",
+      "fix": "If it still tests slow, let the tower wobble or nearly fall before the flash."
+    },
+    {
+      "id": "S04",
+      "device": "Spectacle and gag (the rude potato)",
+      "strength": 0.8,
+      "beats": [
+        {
+          "tag": "meteor_in",
+          "at": 0.0,
+          "peak": 0.8
+        },
+        {
+          "tag": "behold",
+          "at": 0.55,
+          "peak": 0.85
+        },
+        {
+          "tag": "raspberry",
+          "at": 0.1,
+          "peak": 0.95
+        }
+      ],
+      "keep": "The raspberry is the most shareable moment in the video.",
+      "risk": "4.0 s long, with a slow fall before the joke lands.",
+      "fix": "Start the meteor already in frame and cut sooner after the raspberry."
+    },
+    {
+      "id": "S05",
+      "device": "Chaos and stakes",
+      "strength": 0.8,
+      "beats": [
+        {
+          "tag": "panic",
+          "at": 0.1,
+          "peak": 0.85
+        },
+        {
+          "tag": "faint",
+          "at": 0.0,
+          "peak": 0.9
+        }
+      ],
+      "keep": "Dinosaurs plus panic: high energy and an obvious emotion.",
+      "risk": "Bit stands in front of the dinosaurs, so they read late.",
+      "fix": "None needed for the animatic."
+    },
+    {
+      "id": "S06",
+      "device": "Confidently wrong (setup for the twist)",
+      "strength": 0.65,
+      "beats": [
+        {
+          "tag": "smug",
+          "at": 0.7,
+          "peak": 0.7
+        }
+      ],
+      "keep": "Kids love catching a grown-up, or a robot, being wrong.",
+      "risk": "The joke depends on knowing that potatoes don't rule space. It is a quieter shot after the chaos.",
+      "fix": "None needed. The wink sells it."
+    },
+    {
+      "id": "S07",
+      "device": "Call-out (twist)",
+      "strength": 0.7,
+      "beats": [
+        {
+          "tag": "check",
+          "at": 0.3,
+          "peak": 0.8
+        }
+      ],
+      "keep": "The kid pointing at the camera breaks the fourth wall and pulls the viewer in.",
+      "risk": "Low risk.",
+      "fix": "None."
+    },
+    {
+      "id": "S08",
+      "device": "Freeze glitch (comic beat)",
+      "strength": 0.6,
+      "beats": [
+        {
+          "tag": "freeze",
+          "at": 0.0,
+          "peak": 0.7
+        }
+      ],
+      "keep": "A short silent beat makes the reveal land harder.",
+      "risk": "No speech and little motion. It is safe only because it lasts 1.1 s.",
+      "fix": "Keep it under 1.2 s."
+    },
+    {
+      "id": "S09",
+      "device": "Reveal with a stamped 'REAL FACT!'",
+      "strength": 0.72,
+      "beats": [
+        {
+          "tag": "stamp",
+          "at": 0.0,
+          "peak": 0.85
+        },
+        {
+          "tag": "fact1",
+          "at": 0.1,
+          "peak": 0.75
+        }
+      ],
+      "keep": "A big pink 'REAL FACT!' stamp slams down with a thud, a clear switch from silly to true.",
+      "risk": "The stamp repeats the caption's words, so it adds a moment, not information.",
+      "fix": "None."
+    },
+    {
+      "id": "S10",
+      "device": "Explanation (the rock)",
+      "strength": 0.55,
+      "beats": [
+        {
+          "tag": "rock_in",
+          "at": 0.0,
+          "peak": 0.6
+        },
+        {
+          "tag": "fact2",
+          "at": 0.5,
+          "peak": 0.6
+        }
+      ],
+      "keep": "The '66 MILLION YEARS AGO' title and the falling rock give the number something to look at.",
+      "risk": "The most 'lesson-like' moment: Bit is off screen and only one thing moves. The title repeats the caption.",
+      "fix": "Show Bit's reaction in a corner, or speed the rock up across the shot."
+    },
+    {
+      "id": "S11",
+      "device": "Payoff (impact)",
+      "strength": 0.85,
+      "beats": [
+        {
+          "tag": "boom",
+          "at": 0.15,
+          "peak": 0.95
+        },
+        {
+          "tag": "fact3",
+          "at": 0.45,
+          "peak": 0.85
+        }
+      ],
+      "keep": "The boom, orange sky and fainting dinosaurs pay off the fact in pictures.",
+      "risk": "The caption covers the fallen dinosaurs in the last second.",
+      "fix": "Raise the caption for this shot."
+    },
+    {
+      "id": "S12",
+      "device": "Loop / call to action",
+      "strength": 0.55,
+      "beats": [
+        {
+          "tag": "another",
+          "at": 0.2,
+          "peak": 0.6
+        }
+      ],
+      "keep": "A short, warm sign-off that loops back into the question.",
+      "risk": "An end card is where viewers swipe; at 1.4 s it is short enough.",
+      "fix": "None."
+    }
+  ],
+  "personas": [
+    {
+      "name": "Kid, 6-9 (core audience)",
+      "skip": "Little risk in the opening now. The block stacking (4-8 s) is the slowest part before the potato arrives.",
+      "share": "The rude potato and its raspberry, and Bit being wrong and then caught."
+    },
+    {
+      "name": "Parent watching with a kid",
+      "skip": "If it looks like an ad for an app in the first frames.",
+      "share": "A real fact lands at the end, and the tone stays kind."
+    },
+    {
+      "name": "Teen or adult scroller",
+      "skip": "The kid's art style reads young. The fact section (about 7 s) is the slowest stretch.",
+      "share": "The raspberry gag and 'Potatoes rule space' are meme-able lines."
+    }
+  ]
+}

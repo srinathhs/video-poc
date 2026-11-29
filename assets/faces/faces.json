@@ -1,0 +1,87 @@
+{
+ "bit": {
+  "region": [
+   30,
+   60,
+   140
+  ],
+  "sheet_scale_m": 0.00625,
+  "layers": {
+   "base": {
+    "base": 0
+   },
+   "eyes": {
+    "happy": 0,
+    "blink": 1,
+    "panic": 2,
+    "look_up": 3,
+    "wink": 4,
+    "frozen": 5,
+    "excited": 6,
+    "wonder": 7,
+    "half": 8,
+    "squeeze": 9
+   },
+   "brows": {
+    "none": 0,
+    "raised": 1,
+    "one_up": 2,
+    "skeptic": 3,
+    "angry": 4,
+    "worried": 5,
+    "soft": 6
+   },
+   "mouth": {
+    "smile": 0,
+    "pressed": 1,
+    "open_s": 2,
+    "open_m": 3,
+    "open_l": 4,
+    "o_s": 5,
+    "o_l": 6,
+    "grin": 7,
+    "grin_open": 8,
+    "wavy": 9,
+    "flat": 10,
+    "wail": 11,
+    "frown": 12
+   }
+  }
+ },
+ "kid": {
+  "region": [
+   38,
+   26,
+   84
+  ],
+  "sheet_scale_m": 0.005714285714285714,
+  "layers": {
+   "base": {
+    "base": 0
+   },
+   "eyes": {
+    "normal": 0,
+    "blink": 1,
+    "wide": 2,
+    "happy": 3,
+    "squint": 4
+   },
+   "brows": {
+    "none": 0,
+    "neutral": 1,
+    "angry": 2,
+    "curious": 3,
+    "worried": 4
+   },
+   "mouth": {
+    "smile": 0,
+    "pressed": 1,
+    "open_s": 2,
+    "open_m": 3,
+    "o": 4,
+    "open_l": 5,
+    "shout": 6
+   }
+  }
+ }
+}

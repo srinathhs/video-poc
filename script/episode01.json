@@ -1,0 +1,294 @@
+{
+  "episode": "Ask Bit, Episode 1: What if a meteor hit Earth? (short, 9:16)",
+  "fps": 24,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "voices": {
+    "kid": {
+      "say_voice": "Junior",
+      "rate": 200,
+      "pitch": 1.0
+    },
+    "bit": {
+      "say_voice": "Samantha",
+      "rate": 190,
+      "pitch": 1.2
+    }
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "title": "Hook: the question",
+      "set": "room",
+      "lead": 0.1,
+      "tail": 0.15,
+      "events": [
+        {
+          "kind": "line",
+          "who": "kid",
+          "text": "Bit! What if a meteor hit Earth?",
+          "tag": "ask"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Bit lights up",
+      "set": "room",
+      "lead": 0.05,
+      "tail": 0.15,
+      "events": [
+        {
+          "kind": "sfx",
+          "name": "ding",
+          "tag": "ding",
+          "advance": false
+        },
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "Ooh! Let me build that!",
+          "gap": 0.2,
+          "tag": "ooh"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Blocks stack up",
+      "set": "room",
+      "lead": 0.15,
+      "tail": 0.1,
+      "events": [
+        {
+          "kind": "sfx",
+          "name": "clunk",
+          "advance": false
+        },
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "Meteor!",
+          "rate": 210,
+          "tag": "block1"
+        },
+        {
+          "kind": "sfx",
+          "name": "clunk",
+          "advance": false,
+          "gap": 0.05
+        },
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "Crash!",
+          "rate": 210,
+          "tag": "block2"
+        },
+        {
+          "kind": "sfx",
+          "name": "clunk",
+          "advance": false,
+          "gap": 0.05
+        },
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "Earth!",
+          "rate": 210,
+          "tag": "block3"
+        },
+        {
+          "kind": "sfx",
+          "name": "whoosh",
+          "gap": 0.05,
+          "tag": "flash"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "The rude potato",
+      "set": "space",
+      "lead": 0.0,
+      "tail": 0.2,
+      "events": [
+        {
+          "kind": "sfx",
+          "name": "whoosh",
+          "tag": "meteor_in",
+          "advance": false
+        },
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "Behold! A giant, rude potato!",
+          "gap": 0.5,
+          "tag": "behold"
+        },
+        {
+          "kind": "sfx",
+          "name": "raspberry",
+          "gap": 0.1,
+          "tag": "raspberry"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Total chaos",
+      "set": "ground",
+      "lead": 0.2,
+      "tail": 0.5,
+      "events": [
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "Noooo! Not the dinosaurs!",
+          "tag": "panic"
+        },
+        {
+          "kind": "sfx",
+          "name": "thud",
+          "gap": 0.0,
+          "tag": "faint"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Confidently wrong",
+      "set": "room",
+      "lead": 0.15,
+      "tail": 0.15,
+      "events": [
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "Relax. Potatoes rule space.",
+          "tag": "smug"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Wait, check that!",
+      "set": "room",
+      "lead": 0.1,
+      "tail": 0.15,
+      "events": [
+        {
+          "kind": "line",
+          "who": "kid",
+          "text": "Wait. Check that!",
+          "tag": "check"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Bit freezes",
+      "set": "room",
+      "lead": 0.0,
+      "tail": 0.2,
+      "events": [
+        {
+          "kind": "sfx",
+          "name": "glitch",
+          "tag": "freeze"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Real fact: the reveal",
+      "set": "space",
+      "lead": 0.05,
+      "tail": 0.1,
+      "events": [
+        {
+          "kind": "sfx",
+          "name": "sparkle",
+          "tag": "star",
+          "advance": false
+        },
+        {
+          "kind": "sfx",
+          "name": "thud",
+          "tag": "stamp",
+          "advance": false,
+          "gap": 0.35
+        },
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "Okay. Real fact!",
+          "rate": 205,
+          "tag": "fact1"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Real fact: the rock",
+      "set": "space",
+      "lead": 0.0,
+      "tail": 0.05,
+      "events": [
+        {
+          "kind": "sfx",
+          "name": "whoosh",
+          "advance": false,
+          "tag": "rock_in"
+        },
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "Sixty-six million years ago, a rock as big as a city...",
+          "rate": 215,
+          "tag": "fact2"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Real fact: impact",
+      "set": "ground",
+      "lead": 0.0,
+      "tail": 0.1,
+      "events": [
+        {
+          "kind": "sfx",
+          "name": "boom",
+          "advance": false,
+          "tag": "boom"
+        },
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "...hit Earth. Bye-bye, dinosaurs!",
+          "rate": 205,
+          "gap": 0.25,
+          "tag": "fact3"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Loop: ask me another",
+      "set": "room",
+      "lead": 0.1,
+      "tail": 0.5,
+      "events": [
+        {
+          "kind": "line",
+          "who": "bit",
+          "text": "Ask me another!",
+          "tag": "another"
+        }
+      ]
+    }
+  ]
+}

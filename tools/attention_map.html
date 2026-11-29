@@ -1,0 +1,319 @@
+<title>Ask Bit Attention Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an editing-suite review sheet. Phone-framed player on the left, a half-second heat timeline beside it,
+   shot notes and method below. Colours come from the show: Bit blue, sunny yellow, impact orange. */
+:root {
+  --bg: #F5F7FB; --panel: #FFFFFF; --fg: #17203A; --muted: #5B6685; --line: #DCE1EE;
+  --accent: #1E8FD0; --cold: #D7DEEC; --hot: #F07F2E; --mid: #F4C430;
+  --warn: #B86E00; --warn-bg: #FFF1D6; --crit: #C2362B; --crit-bg: #FDE4E1;
+  --frame: #17203A;
+  --display: "Fredoka", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1424; --panel: #171E33; --fg: #E8ECF7; --muted: #98A3C2; --line: #2A3352;
+  --accent: #5BB8EE; --cold: #263052; --hot: #F38B3E; --mid: #E6B92A;
+  --warn: #F2B04A; --warn-bg: #3A2C12; --crit: #F07A6E; --crit-bg: #3D1C1A; --frame: #060912; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F1424; --panel: #171E33; --fg: #E8ECF7; --muted: #98A3C2; --line: #2A3352;
+  --accent: #5BB8EE; --cold: #263052; --hot: #F38B3E; --mid: #E6B92A;
+  --warn: #F2B04A; --warn-bg: #3A2C12; --crit: #F07A6E; --crit-bg: #3D1C1A; --frame: #060912; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: .005em; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
+h2 { font-size: 22px; }
+h3 { font-size: 16px; }
+p { margin: 0; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); max-width: 68ch; }
+header { display: grid; gap: 10px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 10px; }
+.stat { display: grid; gap: 2px; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-width: 150px; }
+.stat b { font: 600 20px/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--muted); }
+
+.suite { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .suite { grid-template-columns: minmax(0, 1fr); } .phone { max-width: 280px; margin: 0 auto; } }
+.phone { background: var(--frame); border-radius: 26px; padding: 10px; box-shadow: 0 10px 30px rgba(10, 20, 50, .18); }
+.phone video { display: block; width: 100%; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; }
+.now { margin-top: 12px; display: grid; gap: 4px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.now .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.now .dev { font-weight: 600; }
+
+.tl { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+.legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 120px; height: 10px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--cold), var(--mid), var(--hot)); }
+.lanes { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 10px; row-gap: 6px; align-items: center; }
+.lab { font-size: 12.5px; color: var(--muted); text-align: right; line-height: 1.2; }
+.lab.big { color: var(--fg); font-weight: 600; }
+.track { position: relative; height: 18px; display: grid; gap: 1px; cursor: pointer; }
+.track.big { height: 64px; }
+.track.film { height: 92px; display: flex; gap: 2px; }
+.cell { border-radius: 2px; }
+.shot { position: relative; overflow: hidden; border-radius: 4px; background: var(--cold) center / cover no-repeat; min-width: 0; }
+.shot span { position: absolute; left: 3px; top: 3px; font: 500 10px/1 var(--mono); color: #fff; background: rgba(15, 20, 36, .72); padding: 2px 4px; border-radius: 3px; }
+.shot em { position: absolute; left: 3px; bottom: 3px; font: 600 10px/1 var(--mono); font-style: normal; color: #17203A; padding: 2px 4px; border-radius: 3px; }
+.curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.axis { position: relative; height: 16px; font: 11px/1 var(--mono); color: var(--muted); }
+.axis span { position: absolute; transform: translateX(-50%); top: 2px; }
+.flagrow { position: relative; height: 22px; }
+.flagbar { position: absolute; top: 3px; height: 16px; border-radius: 4px; font: 500 10.5px/16px var(--mono); padding: 0 5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; border: 1px solid; }
+.sev-medium { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.sev-high { background: var(--crit-bg); color: var(--crit); border-color: var(--crit); }
+.playwrap { position: relative; grid-column: 2; }
+.playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); pointer-events: none; box-shadow: 0 0 0 1px var(--panel); }
+.stack { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 10px; row-gap: 6px; align-items: center; }
+.stack > .ph { position: absolute; top: -4px; bottom: -4px; left: calc(114px); right: 0; pointer-events: none; }
+.note { font-size: 12.5px; color: var(--muted); }
+
+section { display: grid; gap: 14px; }
+.flags { display: grid; gap: 8px; }
+.flag { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.pill { font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 5px 8px; border-radius: 999px; border: 1px solid; }
+button.seek { font: 500 12px/1 var(--mono); color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+button.seek:hover, button.seek:focus-visible { border-color: var(--accent); outline: none; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.card { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 12px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 12px; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+.card:hover, .card:focus-visible { border-color: var(--accent); outline: none; }
+.card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.card img { width: 72px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; max-width: 100%; }
+.card .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.card .meta { font: 12px/1.3 var(--mono); color: var(--muted); }
+.card dl { margin: 8px 0 0; display: grid; gap: 4px; font-size: 13px; }
+.card dt { font: 600 10.5px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.card dd { margin: 0 0 4px; }
+.bar { height: 6px; border-radius: 3px; background: var(--cold); overflow: hidden; margin-top: 6px; }
+.bar i { display: block; height: 100%; }
+
+.personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.persona { padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 8px; font-size: 13.5px; }
+.persona b { font: 600 10.5px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); display: block; margin-bottom: 2px; }
+
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.method > div { display: grid; gap: 8px; align-content: start; }
+.method ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+.layers { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.layers th, .layers td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.layers th { font: 600 10.5px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.ok { color: var(--accent); font-weight: 600; }
+.no { color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+code { font: 12.5px var(--mono); background: var(--bg); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Ask Bit · Episode 1 · vertical short</div>
+    <h1>Where viewers might drift</h1>
+    <p class="lede">An attention estimate for the 28.8 s cut of "What if a meteor hit Earth?", scored every half second.
+      It combines what was measured in the rendered video (motion, sound, speech, cuts) with a script rubric of the
+      story beats. Use it to find weak spots; it does not predict real retention.</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="suite">
+    <div>
+      <div class="phone"><video id="v" src="video.mp4" controls playsinline preload="metadata" poster="thumbs/S01.jpg"></video></div>
+      <div class="now" aria-live="polite">
+        <div class="row"><span class="eyebrow" id="nowShot">S01</span><span class="mono" id="nowTime">0.0 s</span></div>
+        <div class="dev" id="nowDev"></div>
+        <div class="row"><span class="note">Attention here</span><span class="mono" id="nowScore"></span></div>
+      </div>
+    </div>
+
+    <div class="tl">
+      <div class="tl-head">
+        <h2>Timeline</h2>
+        <div class="legend">low <i></i> high · click anywhere to jump</div>
+      </div>
+      <div class="stack" id="stack"></div>
+      <p class="note">Each cell is half a second. The line on the attention lane is the same score. Flags mark rules
+        the cut breaks: hook strength, cut cadence, gaps between strong beats, and dead zones.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Flags</h2>
+    <div class="flags" id="flags"></div>
+  </section>
+
+  <section>
+    <h2>Shot by shot</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>Who might skip, and why</h2>
+    <p class="lede">Reasons from viewer personas. These are reasons only, never scores: the design doc's evidence says
+      persona panels are poor at predicting numbers.</p>
+    <div class="personas" id="personas"></div>
+  </section>
+
+  <section>
+    <h2>How it is scored</h2>
+    <div class="method">
+      <div>
+        <h3>Per half second</h3>
+        <ul>
+          <li><b>Motion</b>, measured: average pixel change between frames at 54×96, with cuts excluded. Weight 0.25.</li>
+          <li><b>Sound level</b>, measured: loudness of the final mix. Weight 0.15.</li>
+          <li><b>Speech</b>, from the audio timing: someone is talking. Weight 0.10.</li>
+          <li><b>Freshness</b>: a new shot boosts attention, fading over about 1.6 s. Weight 0.15.</li>
+          <li><b>Story beats</b>, judged: Claude's rubric strength for the shot's device (hook, gag, reveal, payoff), peaking when a beat lands. Weight 0.35.</li>
+          <li><b>Staleness</b>: holding a shot past 3 s without a strong beat costs up to 0.15.</li>
+        </ul>
+        <p class="note">Motion and sound are scaled to this video's own range, so scores compare moments within this cut, not across videos.</p>
+      </div>
+      <div>
+        <h3>Layers from the design doc</h3>
+        <div class="tablewrap">
+          <table class="layers">
+            <tr><th>Layer</th><th>Here</th><th>Needs</th></tr>
+            <tr><td>Measured signals</td><td class="ok">Yes</td><td>The render, audio mix and timing</td></tr>
+            <tr><td>1. Rubric scorer</td><td class="ok">Yes</td><td>Script, beats, Claude</td></tr>
+            <tr><td>3. Persona critics</td><td class="ok">Yes</td><td>Claude, frames</td></tr>
+            <tr><td>2. Engagement predictor</td><td class="no">No</td><td>A video and audio model fine-tuned on engagement data (for example SnapUGC), on a GPU</td></tr>
+            <tr><td>4. Channel model</td><td class="no">No</td><td>About 20+ published videos with YouTube Analytics retention</td></tr>
+            <tr><td>5. Human panel</td><td class="no">No</td><td>5–10 viewers marking where they would swipe</td></tr>
+          </table>
+        </div>
+        <p class="note">Regenerate with <code>tools/attention.py</code>; rubric in <code>script/attention_rubric.json</code>.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const D = __DATA__;
+const $ = (id) => document.getElementById(id);
+const v = $("v");
+const dur = D.duration, B = D.bins, n = B.t.length;
+const heat = (x) => x < 0.5
+  ? `color-mix(in oklab, var(--mid) ${Math.round(x * 200)}%, var(--cold))`
+  : `color-mix(in oklab, var(--hot) ${Math.round((x - 0.5) * 200)}%, var(--mid))`;
+const fmt = (t) => `${t.toFixed(1)} s`;
+const pct = (t) => `${(100 * t / dur).toFixed(3)}%`;
+const shotAt = (t) => D.shots.find((s) => t >= s.t0 && t < s.t1) || D.shots[D.shots.length - 1];
+const seek = (t) => { v.currentTime = Math.max(0, Math.min(dur - 0.05, t)); draw(); };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// summary
+const low = B.score.indexOf(Math.min(...B.score));
+const median = D.median;
+$("stats").innerHTML = [
+  [D.overall.mean.toFixed(2), "Average attention, 0 to 1"],
+  [D.overall.hook_2s.toFixed(2), `First 2 s (median ${median.toFixed(2)})`],
+  [B.score[low].toFixed(2), `Lowest, at ${fmt(B.t[low])} (${shotAt(B.t[low] + 0.01).id})`],
+  [String(D.flags.length), D.flags.length === 1 ? "Flag" : "Flags"],
+  [String(D.shots.length), `Shots, ${fmt(dur)} total`],
+].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+// timeline lanes
+const lanes = [
+  ["film", "Shots"], ["score", "Attention", true], ["motion", "Motion"], ["audio", "Sound level"],
+  ["speech", "Speech"], ["device", "Story beats"], ["cut", "Cuts"],
+];
+let html = "";
+for (const [key, label, big] of lanes) {
+  html += `<div class="lab ${big ? "big" : ""}">${label}</div>`;
+  if (key === "film") {
+    html += `<div class="track film" data-seek>${D.shots.map((s) =>
+      `<div class="shot" style="flex:${(s.t1 - s.t0).toFixed(3)} 1 0;background-image:url(thumbs/${s.id}.jpg)" title="${esc(s.id + " " + s.title)}">
+        <span>${s.id}</span><em style="background:${heat(s.score)}">${s.score.toFixed(2)}</em></div>`).join("")}</div>`;
+  } else {
+    const cells = B[key].map((x, i) => {
+      const bg = key === "cut" ? (x ? "var(--fg)" : "transparent") : heat(x);
+      return `<div class="cell" style="background:${bg}" title="${fmt(B.t[i])}: ${label} ${key === "cut" ? (x ? "cut" : "") : x.toFixed(2)}"></div>`;
+    }).join("");
+    let curve = "";
+    if (big) {
+      const pts = B.score.map((x, i) => `${((i + 0.5) / n * 1000).toFixed(1)},${(100 - x * 100).toFixed(1)}`).join(" ");
+      curve = `<svg class="curve" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="${pts}" fill="none" stroke="var(--fg)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+    }
+    html += `<div class="track ${big ? "big" : ""}" data-seek style="grid-template-columns:repeat(${n},minmax(0,1fr))">${cells}${curve}</div>`;
+  }
+}
+html += `<div class="lab">Flags</div><div class="flagrow" id="flagrow"></div>`;
+html += `<div></div><div class="axis">${Array.from({ length: Math.floor(dur / 5) + 1 }, (_, i) =>
+  `<span style="left:${pct(i * 5)}">${i * 5}s</span>`).join("")}</div>`;
+html += `<div class="ph"><div class="playhead" id="ph"></div></div>`;
+$("stack").innerHTML = html;
+
+$("flagrow").innerHTML = D.flags.map((f, i) =>
+  `<div class="flagbar sev-${f.severity}" style="left:${pct(f.t0)};width:calc(${pct(f.t1 - f.t0)} - 2px)" data-t="${f.t0}" title="${esc(f.msg)}">${esc(f.kind.replace("_", " "))}</div>`).join("");
+
+$("stack").addEventListener("click", (e) => {
+  const fb = e.target.closest(".flagbar");
+  if (fb) return seek(+fb.dataset.t);
+  const tr = e.target.closest("[data-seek]");
+  if (!tr) return;
+  const r = tr.getBoundingClientRect();
+  seek((e.clientX - r.left) / r.width * dur);
+});
+
+// flags list
+const kindName = { hook: "Hook", cadence: "Cut cadence", device_density: "Beat gap", dead_zone: "Dead zone" };
+$("flags").innerHTML = D.flags.length ? D.flags.map((f) =>
+  `<div class="flag"><span class="pill sev-${f.severity}">${f.severity}</span>
+     <div><b>${kindName[f.kind] || f.kind}</b> <span class="mono note">${fmt(f.t0)}–${fmt(f.t1)}</span><br>${esc(f.msg)}</div>
+     <button class="seek" data-t="${f.t0}">Play from ${fmt(f.t0)}</button></div>`).join("")
+  : `<p class="note">No rule is broken.</p>`;
+$("flags").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) { seek(+b.dataset.t); v.play().catch(() => {}); } });
+
+// shot cards
+$("cards").innerHTML = D.shots.map((s) => `
+  <button class="card" data-shot="${s.id}" data-t="${s.t0}">
+    <img src="thumbs/${s.id}.jpg" alt="Frame from ${esc(s.id)}">
+    <div>
+      <div class="top"><h3>${esc(s.id)} ${esc(s.title)}</h3><span class="mono">${s.score.toFixed(2)}</span></div>
+      <div class="meta">${fmt(s.t0)}–${fmt(s.t1)} · ${(s.t1 - s.t0).toFixed(1)} s · ${esc(s.device)}</div>
+      <div class="bar"><i style="width:${(s.score * 100).toFixed(0)}%;background:${heat(s.score)}"></i></div>
+      <dl><dt>Holds attention</dt><dd>${esc(s.keep)}</dd><dt>Risk</dt><dd>${esc(s.risk)}</dd><dt>Fix</dt><dd>${esc(s.fix)}</dd></dl>
+    </div>
+  </button>`).join("");
+$("cards").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) { seek(+c.dataset.t + 0.01); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+
+$("personas").innerHTML = D.personas.map((p) =>
+  `<div class="persona"><h3>${esc(p.name)}</h3><div><b>Might skip</b>${esc(p.skip)}</div><div><b>Might share</b>${esc(p.share)}</div></div>`).join("")
+  + `<div class="persona"><h3>The loop</h3><div>${esc(D.overall.loop)}</div></div>`;
+
+// playhead and readout
+let last = "";
+function draw() {
+  const t = v.currentTime || 0;
+  $("ph").style.left = pct(Math.min(t, dur));
+  const s = shotAt(t), i = Math.min(n - 1, Math.floor(t / D.bin_s));
+  $("nowTime").textContent = fmt(t);
+  $("nowShot").textContent = `${s.id} · ${s.title}`;
+  $("nowDev").textContent = s.device;
+  $("nowScore").textContent = B.score[i].toFixed(2);
+  if (s.id !== last) {
+    document.querySelectorAll(".card").forEach((c) => c.classList.toggle("active", c.dataset.shot === s.id));
+    last = s.id;
+  }
+}
+let raf = 0;
+const loop = () => { draw(); if (!v.paused) raf = requestAnimationFrame(loop); };
+v.addEventListener("play", () => { cancelAnimationFrame(raf); loop(); });
+["pause", "seeked", "timeupdate", "loadedmetadata"].forEach((ev) => v.addEventListener(ev, draw));
+draw();
+</script>
